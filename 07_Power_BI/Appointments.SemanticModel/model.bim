@@ -1,0 +1,86 @@
+{
+  "name": "Appointments",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Activity\"]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Activity",
+        "columns": [
+          {
+            "name": "window_label",
+            "sourceColumn": "window_label",
+            "dataType": "string"
+          },
+          {
+            "name": "weekday",
+            "sourceColumn": "weekday",
+            "dataType": "string"
+          },
+          {
+            "name": "sms",
+            "sourceColumn": "sms",
+            "dataType": "string"
+          },
+          {
+            "name": "booked",
+            "sourceColumn": "booked",
+            "dataType": "int64"
+          },
+          {
+            "name": "missed",
+            "sourceColumn": "missed",
+            "dataType": "int64"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Bookings",
+            "expression": "SUM('Activity'[booked])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Missed visits",
+            "expression": "SUM('Activity'[missed])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Attendance",
+            "expression": "[Bookings]-[Missed visits]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "No-show rate",
+            "expression": "DIVIDE([Missed visits],[Bookings])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Share of misses",
+            "expression": "DIVIDE([Missed visits],CALCULATE([Missed visits],REMOVEFILTERS('Activity'[window_label])))",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Activity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [window_label=text,weekday=text,sms=text,booked=Int64.Type,missed=Int64.Type],{{\"0 Same day\",\"Friday\",\"None\",6503,363},{\"0 Same day\",\"Monday\",\"None\",8133,284},{\"0 Same day\",\"Saturday\",\"None\",8,0},{\"0 Same day\",\"Thursday\",\"None\",5921,249},{\"0 Same day\",\"Tuesday\",\"None\",9176,431},{\"0 Same day\",\"Wednesday\",\"None\",8822,465},{\"1-3 days\",\"Friday\",\"None\",3791,932},{\"1-3 days\",\"Friday\",\"Recorded\",223,48},{\"1-3 days\",\"Monday\",\"None\",769,200},{\"1-3 days\",\"Monday\",\"Recorded\",384,76},{\"1-3 days\",\"Saturday\",\"None\",15,6},{\"1-3 days\",\"Thursday\",\"None\",3565,759},{\"1-3 days\",\"Thursday\",\"Recorded\",298,69},{\"1-3 days\",\"Tuesday\",\"None\",1367,298},{\"1-3 days\",\"Tuesday\",\"Recorded\",1,0},{\"1-3 days\",\"Wednesday\",\"None\",4262,971},{\"15-30 days\",\"Friday\",\"None\",1573,623},{\"15-30 days\",\"Friday\",\"Recorded\",1517,431},{\"15-30 days\",\"Monday\",\"None\",1472,558},{\"15-30 days\",\"Monday\",\"Recorded\",1633,497},{\"15-30 days\",\"Thursday\",\"None\",1095,379},{\"15-30 days\",\"Thursday\",\"Recorded\",1750,517},{\"15-30 days\",\"Tuesday\",\"None\",1280,481},{\"15-30 days\",\"Tuesday\",\"Recorded\",2689,823},{\"15-30 days\",\"Wednesday\",\"None\",1431,485},{\"15-30 days\",\"Wednesday\",\"Recorded\",2931,867},{\"31+ days\",\"Friday\",\"None\",989,367},{\"31+ days\",\"Friday\",\"Recorded\",1022,289},{\"31+ days\",\"Monday\",\"None\",1141,460},{\"31+ days\",\"Monday\",\"Recorded\",1443,476},{\"31+ days\",\"Thursday\",\"None\",541,195},{\"31+ days\",\"Thursday\",\"Recorded\",894,288},{\"31+ days\",\"Tuesday\",\"None\",717,277},{\"31+ days\",\"Tuesday\",\"Recorded\",1588,462},{\"31+ days\",\"Wednesday\",\"None\",580,190},{\"31+ days\",\"Wednesday\",\"Recorded\",1463,421},{\"4-7 days\",\"Friday\",\"None\",709,212},{\"4-7 days\",\"Friday\",\"Recorded\",467,101},{\"4-7 days\",\"Monday\",\"None\",2782,758},{\"4-7 days\",\"Monday\",\"Recorded\",2702,634},{\"4-7 days\",\"Saturday\",\"None\",1,0},{\"4-7 days\",\"Saturday\",\"Recorded\",6,0},{\"4-7 days\",\"Thursday\",\"None\",468,130},{\"4-7 days\",\"Thursday\",\"Recorded\",575,142},{\"4-7 days\",\"Tuesday\",\"None\",1832,467},{\"4-7 days\",\"Tuesday\",\"Recorded\",4339,1079},{\"4-7 days\",\"Wednesday\",\"None\",1076,295},{\"4-7 days\",\"Wednesday\",\"Recorded\",2553,595},{\"8-14 days\",\"Friday\",\"None\",1244,395},{\"8-14 days\",\"Friday\",\"Recorded\",981,276},{\"8-14 days\",\"Monday\",\"None\",1273,478},{\"8-14 days\",\"Monday\",\"Recorded\",982,268},{\"8-14 days\",\"Saturday\",\"None\",2,0},{\"8-14 days\",\"Saturday\",\"Recorded\",7,3},{\"8-14 days\",\"Thursday\",\"None\",809,249},{\"8-14 days\",\"Thursday\",\"Recorded\",1330,360},{\"8-14 days\",\"Tuesday\",\"None\",858,294},{\"8-14 days\",\"Tuesday\",\"Recorded\",1791,538},{\"8-14 days\",\"Wednesday\",\"None\",835,279},{\"8-14 days\",\"Wednesday\",\"Recorded\",1913,524}})"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

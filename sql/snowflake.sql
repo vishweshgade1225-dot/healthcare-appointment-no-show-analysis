@@ -1,0 +1,1 @@
+WITH t(i,n,b) AS (SELECT * FROM VALUES (0, 38563, 1792),(1, 14675, 3359),(2, 17510, 4413),(3, 12025, 3664),(4, 17371, 5661),(5, 10378, 3425)) SELECT SUM(n) booked,SUM(b) missed,ROUND(100*SUM(b)/SUM(n),2) pct,SUM(IFF(i>=4,b,0)) long_missed FROM t;
